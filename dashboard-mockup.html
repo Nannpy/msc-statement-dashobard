@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บัญชีชมรม 2569 — Dashboard Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EBF0;
+  --surface:#FFFFFF;
+  --ink:#14202B;
+  --ink-2:#41525F;
+  --muted:#7E8D9A;
+  --rule:#D3DAE2;
+  --in:#0E766B;
+  --in-soft:#D2E9E5;
+  --out:#B01F58;
+  --out-soft:#F6DAE5;
+  --bal:#1F3A93;
+  --warn:#8A6A12;
+  --warn-soft:#F5E9C8;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.5;
+  padding:28px 20px 64px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1140px;margin:0 auto}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace;font-variant-numeric:tabular-nums}
+
+/* ── header ── */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{
+  font-family:'IBM Plex Sans Thai',sans-serif;
+  font-size:29px;font-weight:600;letter-spacing:-.02em;line-height:1.15;
+}
+.eyebrow{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;display:block;margin-bottom:5px;
+}
+.live{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:999px;padding:5px 13px 5px 10px;
+  font-size:12px;color:var(--ink-2);font-weight:500;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--in);box-shadow:0 0 0 3px var(--in-soft)}
+
+/* ── filters ── */
+.filters{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);
+  padding:13px 16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px;
+}
+.fgroup{display:flex;align-items:center;gap:9px}
+.flabel{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--rule);background:#fff;color:var(--ink-2);
+  border-radius:7px;padding:5px 12px;font-size:13px;cursor:pointer;
+  font-family:inherit;transition:all .12s;
+}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
+.chip:focus-visible{outline:2px solid var(--bal);outline-offset:2px}
+.switch{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.track{width:36px;height:20px;border-radius:999px;background:var(--rule);position:relative;transition:background .15s;flex:none}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.switch input:checked + .track{background:var(--warn)}
+.switch input:checked + .track::after{transform:translateX(16px)}
+.switch input:focus-visible + .track{outline:2px solid var(--bal);outline-offset:2px}
+
+/* ── cards ── */
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{font-size:14px;font-weight:600;letter-spacing:-.005em}
+.sub{font-size:12px;color:var(--muted)}
+
+/* ── scorecards ── */
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.score{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:15px 17px;border-left:3px solid var(--rule)}
+.score.b{border-left-color:var(--bal)}
+.score.i{border-left-color:var(--in)}
+.score.e{border-left-color:var(--out)}
+.score.n{border-left-color:var(--ink-2)}
+.score .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:7px}
+.score .v{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.score .v small{font-size:15px;font-weight:400;color:var(--muted);margin-right:2px}
+.score .m{font-size:12px;color:var(--muted);margin-top:5px}
+.pos{color:var(--in)} .neg{color:var(--out)}
+
+/* ── grid ── */
+.g2{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-bottom:16px}
+.mb{margin-bottom:16px}
+
+/* ── svg ── */
+svg{display:block;width:100%;height:auto}
+.gridline{stroke:var(--rule);stroke-width:1}
+.axis{font-family:'IBM Plex Mono',monospace;font-size:10px;fill:var(--muted)}
+.axis-t{font-family:'IBM Plex Sans Thai',sans-serif;font-size:11px;fill:var(--ink-2)}
+
+/* ── legend ── */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:12px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+/* ── table ── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;padding:0 10px 9px;border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+td{padding:9px 10px;border-bottom:1px solid #EEF1F4;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#F7F9FB}
+.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.tag.in{background:var(--in-soft);color:var(--in)}
+.tag.out{background:var(--out-soft);color:var(--out)}
+.dim{color:var(--muted);font-style:italic}
+
+/* ── notes ── */
+.note{
+  background:var(--warn-soft);border:1px solid #E3D3A4;border-radius:var(--r);
+  padding:14px 17px;font-size:13px;color:#5D4B12;line-height:1.6;
+}
+.note b{font-weight:600}
+.note ul{margin:8px 0 0 18px}
+.note li{margin-bottom:4px}
+footer{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.7}
+
+@media (max-width:900px){
+  .scores{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .scores{grid-template-columns:1fr}
+  h1{font-size:23px}
+  body{padding:18px 12px 44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <span class="eyebrow">Mockup · Looker Studio</span>
+    <div class="brand">
+      <h1>บัญชีรายรับ-รายจ่าย 2569</h1>
+    </div>
+  </div>
+  <div class="live"><span class="dot"></span>ซิงก์จาก Google Sheets · <span class="mono" id="stamp"></span></div>
+</header>
+
+<div class="filters">
+  <div class="fgroup">
+    <span class="flabel">เดือน</span>
+    <div class="chips" id="monthChips"></div>
+  </div>
+  <div class="fgroup">
+    <span class="flabel">ประเภท</span>
+    <div class="chips" id="typeChips"></div>
+  </div>
+  <label class="switch">
+    <input type="checkbox" id="excl">
+    <span class="track"></span>
+    ไม่นับยอดยกมา
+  </label>
+</div>
+
+<div class="scores" id="scores"></div>
+
+<div class="card mb">
+  <div class="card-head">
+    <div>
+      <h2>เงินคงเหลือตามเวลา</h2>
+      <div class="sub">ยอดคงเหลือหลังทุกรายการ · มิ.ย.–ส.ค. 2569</div>
+    </div>
+  </div>
+  <div id="balChart"></div>
+</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>รายรับ vs รายจ่าย รายเดือน</h2>
+        <div class="sub">แท่งคู่ + เส้นยอดสุทธิ</div>
+      </div>
+    </div>
+    <div id="monthChart"></div>
+    <div class="legend">
+      <span><i style="background:var(--in)"></i>รายรับ</span>
+      <span><i style="background:var(--out)"></i>รายจ่าย</span>
+      <span><i style="background:var(--ink);border-radius:50%"></i>สุทธิ</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>รายจ่ายสูงสุด</h2>
+        <div class="sub">8 อันดับแรก</div>
+      </div>
+    </div>
+    <div id="topChart"></div>
+  </div>
+</div>
+
+<div class="card mb">
+  <div class="card-head">
+    <div>
+      <h2>รายการทั้งหมด</h2>
+      <div class="sub" id="rowCount"></div>
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>วันที่</th><th>รายการ</th><th>ประเภท</th>
+          <th class="num">รายรับ</th><th class="num">รายจ่าย</th><th class="num">คงเหลือ</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="note">
+  <b>ข้อสังเกตจากข้อมูล — ควรแก้ใน Sheet ก่อนต่อ Looker Studio</b>
+  <ul>
+    <li>รายการ <span class="mono">07.06.2026 "โยกเงินบช.เห68&gt;เห69" ฿10,992.65</span> ไม่ใช่รายรับจริง แต่เป็นยอดยกมา ถ้านับรวมจะทำให้ยอด "รายรับรวม" ของเดือน มิ.ย. สูงเกินจริง → ควรแยกเป็นประเภท <b>ยอดยกมา</b> หรือแยกออกจากตาราง</li>
+    <li>สายไมค์ <span class="mono">฿1,012</span> จ่ายออก 21.07 แล้วรับคืน 23.07 (ทั้งสองแถวไม่มียอดคงเหลือ) → หักล้างกัน ควรใส่หมายเหตุว่าเป็นการคืนเงิน</li>
+    <li>มี 5 รายการที่ช่อง "รายการ" ว่าง → ใน Looker จะขึ้นเป็นค่าว่าง ควรกรอกให้ครบ</li>
+    <li>แนะนำเพิ่มคอลัมน์ <b>หมวดหมู่</b> (อุปกรณ์ / ค่าซ่อม / อาหาร / ค่าโฆษณา / ค่าเสื้อ / ติดลม) จะทำ pie chart และเปรียบเทียบข้ามเดือนได้ทันที</li>
+  </ul>
+</div>
+
+<footer>
+  ข้อมูล 53 รายการจากบัญชีน้องนิว · บัญชีชมรมยังไม่มีข้อมูล ตัวกรอง "บัญชี" จึงยังไม่ได้แสดงในหน้านี้<br>
+  ตัวเลขทั้งหมดมาจากไฟล์จริง — mockup นี้ใช้เป็นแบบอ้างอิงตอนประกอบใน Looker Studio
+</footer>
+
+</div>
+
+<script>
+const RAW = [
+{m:"มิถุนายน",d:"07.06.2026",it:"โยกเงินบช.เห68>เห69",i:10992.65,e:0,b:10992.65,carry:true},
+{m:"มิถุนายน",d:"07.06.2026",it:"",i:200,e:0,b:11192.65},
+{m:"มิถุนายน",d:"10.06.2026",it:"",i:0,e:590,b:10602.65},
+{m:"มิถุนายน",d:"11.06.2026",it:"ช๊อคสี",i:0,e:36,b:10566.65},
+{m:"มิถุนายน",d:"11.06.2026",it:"ช๊อคขาว",i:0,e:25,b:10541.65},
+{m:"มิถุนายน",d:"13.06.2026",it:"เคลือบ QR ออดิชั่น",i:0,e:60,b:10481.65},
+{m:"มิถุนายน",d:"13.06.2026",it:"เสื้อชมรม พี่กิต",i:349,e:0,b:10830.65},
+{m:"มิถุนายน",d:"14.06.2026",it:"ค่าซ่อมกีต้าร์",i:0,e:500,b:10330.65},
+{m:"มิถุนายน",d:"14.06.2026",it:"โอนค่าซ่อมเกิน",i:100,e:0,b:10430.65},
+{m:"มิถุนายน",d:"17.06.2026",it:"",i:0,e:145,b:10285.65},
+{m:"มิถุนายน",d:"17.06.2026",it:"ยิงแอดติ๊กต่อก",i:0,e:16,b:10269.65},
+{m:"มิถุนายน",d:"17.06.2026",it:"ยิงแอดติ๊กต่อก",i:0,e:20,b:10249.65},
+{m:"มิถุนายน",d:"17.06.2026",it:"ตัดเงินบช.",i:0,e:100,b:10149.65},
+{m:"มิถุนายน",d:"17.06.2026",it:"",i:0,e:284,b:9865.65},
+{m:"มิถุนายน",d:"18.06.2026",it:"",i:329,e:0,b:10194.65},
+{m:"มิถุนายน",d:"20.06.2026",it:"ติดลม",i:0,e:5047,b:5147.65},
+{m:"มิถุนายน",d:"21.06.2026",it:"",i:0,e:20,b:5127.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม น้องตข",i:250,e:0,b:5377.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"Canva Pro",i:0,e:32,b:5345.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม พี่โฟร์",i:282,e:0,b:5627.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม ไนน์",i:248,e:0,b:5875.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม พี่ภูตะวัน",i:248,e:0,b:6123.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม ภูวนัตถ์",i:40,e:0,b:6163.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม พี่คุณอุ้ม",i:288,e:0,b:6451.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม จอม",i:46,e:0,b:6497.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม ธีรุทม์",i:248,e:0,b:6745.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม หฤษฎา",i:11,e:0,b:6756.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม พี่คุณอุ้ม (เพิ่ม)",i:15,e:0,b:6771.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม นิชาดา",i:89,e:0,b:6860.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"",i:40,e:0,b:6900.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม Pannathon",i:263,e:0,b:7163.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ติดลม พี่บาส",i:263,e:0,b:7426.65},
+{m:"มิถุนายน",d:"22.06.2026",it:"ค่าซ่อมสแนร์",i:0,e:500,b:6926.65},
+{m:"มิถุนายน",d:"23.06.2026",it:"ติดลม พี่ฟิล์ม",i:119,e:0,b:7045.65},
+{m:"มิถุนายน",d:"23.06.2026",it:"ติดลม พี่มีโอ",i:341,e:0,b:7386.65},
+{m:"มิถุนายน",d:"25.06.2026",it:"ดอกเบี้ย",i:2.25,e:0,b:7388.90},
+{m:"กรกฎาคม",d:"03.07.2026",it:"โฟคซอง",i:1500,e:0,b:8888.90},
+{m:"กรกฎาคม",d:"03.07.2026",it:"บอร์ดเกม",i:0,e:94,b:8794.90},
+{m:"กรกฎาคม",d:"03.07.2026",it:"บอร์ดเกม",i:0,e:105,b:8689.90},
+{m:"กรกฎาคม",d:"09.07.2026",it:"ติดลม พี่กิต",i:342,e:0,b:9031.90},
+{m:"กรกฎาคม",d:"12.07.2026",it:"Full band เปิดโลก",i:6000,e:0,b:15031.90},
+{m:"กรกฎาคม",d:"14.07.2026",it:"ค่าซุ้ม",i:400,e:0,b:15431.90},
+{m:"กรกฎาคม",d:"19.07.2026",it:"ค่าแคปคัท",i:0,e:200,b:15231.90},
+{m:"กรกฎาคม",d:"21.07.2026",it:"สายไมค์",i:0,e:1012,b:null},
+{m:"กรกฎาคม",d:"23.07.2026",it:"สายไมค์ (รับคืน)",i:1012,e:0,b:null},
+{m:"กรกฎาคม",d:"25.07.2026",it:"น้องต้นข้าวคืน โอนผิดบัญชี",i:100,e:0,b:15331.90},
+{m:"กรกฎาคม",d:"25.07.2026",it:"สายไมค์",i:0,e:1200,b:14132.71},
+{m:"กรกฎาคม",d:"25.07.2026",it:"โฟครับเสื้อ",i:1500,e:0,b:15632.71},
+{m:"สิงหาคม",d:"01.08.2026",it:"ค่าน้ำอัดลม, ช้อนส้อม",i:0,e:427,b:15205.71},
+{m:"สิงหาคม",d:"02.08.2026",it:"ค่าอาหาร meeting",i:0,e:2000,b:13205.71},
+{m:"สิงหาคม",d:"02.08.2026",it:"ค่าน้ำแข็ง",i:0,e:66,b:13139.71},
+{m:"สิงหาคม",d:"02.08.2026",it:"ค่าเค้กฟ้า, น้ำส้ม, ซอสพริก",i:0,e:100,b:13039.71},
+{m:"สิงหาคม",d:"02.08.2026",it:"ค่าเค้กน้องภู",i:0,e:20,b:13019.71}
+];
+
+const MONTHS = ["มิถุนายน","กรกฎาคม","สิงหาคม"];
+const MSHORT = {"มิถุนายน":"มิ.ย.","กรกฎาคม":"ก.ค.","สิงหาคม":"ส.ค."};
+const state = {month:"ทั้งหมด", type:"ทั้งหมด", excl:false};
+
+const baht = n => "฿" + n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const bahtK = n => "฿" + Math.round(n).toLocaleString("th-TH");
+const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const toDate = s => {const [d,m,y]=s.split(".");return new Date(+y,+m-1,+d);};
+const el = (t,a={},k="")=>`<${t} ${Object.entries(a).map(([x,v])=>`${x}="${v}"`).join(" ")}>${k}</${t}>`;
+
+/* ── filters ── */
+function buildChips(){
+  document.getElementById("monthChips").innerHTML =
+    ["ทั้งหมด",...MONTHS].map(m=>
+      `<button class="chip" data-k="month" data-v="${m}" aria-pressed="${state.month===m}">${m}</button>`).join("");
+  document.getElementById("typeChips").innerHTML =
+    ["ทั้งหมด","รายรับ","รายจ่าย"].map(t=>
+      `<button class="chip" data-k="type" data-v="${t}" aria-pressed="${state.type===t}">${t}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  state[b.dataset.k] = b.dataset.v; render();
+});
+document.getElementById("excl").addEventListener("change",e=>{state.excl=e.target.checked;render();});
+
+function rows(){
+  return RAW.filter(r =>
+    (state.month==="ทั้งหมด" || r.m===state.month) &&
+    (state.type==="ทั้งหมด" || (state.type==="รายรับ"? r.i>0 : r.e>0)) &&
+    (!state.excl || !r.carry)
+  );
+}
+
+/* ── scorecards ── */
+function scores(){
+  const rs = rows();
+  const inc = rs.reduce((s,r)=>s+r.i,0);
+  const exp = rs.reduce((s,r)=>s+r.e,0);
+  const withB = RAW.filter(r=>r.b!==null);
+  const bal = withB[withB.length-1].b;
+  const net = inc-exp;
+  const card=(cls,k,v,m)=>`<div class="score ${cls}"><div class="k">${k}</div><div class="v mono">${v}</div><div class="m">${m}</div></div>`;
+  document.getElementById("scores").innerHTML =
+    card("b","เงินคงเหลือ", baht(bal), "ณ 02.08.2026") +
+    card("i","รายรับรวม", baht(inc), state.excl?"ไม่รวมยอดยกมา":"รวมยอดยกมา ฿10,992.65") +
+    card("e","รายจ่ายรวม", baht(exp), rs.filter(r=>r.e>0).length+" รายการ") +
+    card("n","สุทธิ", `<span class="${net>=0?'pos':'neg'}">${net>=0?"+":"−"}${baht(Math.abs(net)).slice(1)}</span>`, "รายรับ − รายจ่าย");
+}
+
+/* ── balance chart ── */
+function balChart(){
+  const pts = RAW.filter(r=>r.b!==null).map(r=>({x:toDate(r.d),y:r.b,it:r.it,d:r.d}));
+  const W=1080,H=300,P={t:26,r:22,b:34,l:66};
+  const x0=Math.min(...pts.map(p=>+p.x)), x1=Math.max(...pts.map(p=>+p.x));
+  const yMax=16500, yMin=4000;
+  const X=v=>P.l+(+v-x0)/(x1-x0)*(W-P.l-P.r);
+  const Y=v=>P.t+(yMax-v)/(yMax-yMin)*(H-P.t-P.b);
+
+  let g="";
+  for(let v=4000;v<=16000;v+=3000){
+    g+=`<line class="gridline" x1="${P.l}" y1="${Y(v)}" x2="${W-P.r}" y2="${Y(v)}"/>`;
+    g+=`<text class="axis" x="${P.l-9}" y="${Y(v)+4}" text-anchor="end">${bahtK(v)}</text>`;
+  }
+  [["01.06.2026","1 มิ.ย."],["01.07.2026","1 ก.ค."],["01.08.2026","1 ส.ค."]].forEach(([d,l])=>{
+    const px=X(toDate(d)); if(px<P.l-2) return;
+    g+=`<line class="gridline" x1="${px}" y1="${P.t}" x2="${px}" y2="${H-P.b}" stroke-dasharray="3 4"/>`;
+    g+=`<text class="axis-t" x="${px}" y="${H-P.b+18}" text-anchor="middle">${l}</text>`;
+  });
+
+  const line = pts.map((p,i)=>`${i?"L":"M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ");
+  const area = line+` L${X(pts[pts.length-1].x).toFixed(1)},${H-P.b} L${X(pts[0].x).toFixed(1)},${H-P.b} Z`;
+  const marks = pts.map(p=>`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2.4" fill="var(--bal)" opacity=".55"><title>${esc(p.d)} · ${esc(p.it||"—")} · ${baht(p.y)}</title></circle>`).join("");
+
+  // annotations
+  const ann = (d,val,label,dx,dy,anchor)=>{
+    const px=X(toDate(d)), py=Y(val);
+    return `<line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="var(--ink-2)" stroke-width="1"/>
+      <circle cx="${px}" cy="${py}" r="4.5" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+      <text class="axis-t" x="${px+dx+(anchor==="end"?-6:6)}" y="${py+dy+4}" text-anchor="${anchor}" font-weight="600" fill="var(--ink)">${label}</text>`;
+  };
+
+  document.getElementById("balChart").innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟเงินคงเหลือตามเวลา">
+    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--bal)" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="var(--bal)" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${g}
+    <path d="${area}" fill="url(#fade)"/>
+    <path d="${line}" fill="none" stroke="var(--bal)" stroke-width="2" stroke-linejoin="round"/>
+    ${marks}
+    ${ann("20.06.2026",5147.65,"ติดลม −฿5,047",14,44,"start")}
+    ${ann("12.07.2026",15031.90,"Full band เปิดโลก +฿6,000",-10,-14,"end")}
+    ${ann("02.08.2026",13019.71,"฿13,019.71",-12,38,"end")}
+  </svg>`;
+}
+
+/* ── monthly combo ── */
+function monthChart(){
+  const agg = MONTHS.map(m=>{
+    const rs = RAW.filter(r=>r.m===m && (!state.excl || !r.carry));
+    const i=rs.reduce((s,r)=>s+r.i,0), e=rs.reduce((s,r)=>s+r.e,0);
+    return {m,i,e,n:i-e};
+  });
+  const W=640,H=280,P={t:22,r:20,b:40,l:60};
+  const max = Math.max(...agg.flatMap(a=>[a.i,a.e]),1);
+  const top = Math.ceil(max/3000)*3000;
+  const minN = Math.min(...agg.map(a=>a.n),0);
+  const Y=v=>P.t+(top-v)/(top-Math.min(minN,0))*(H-P.t-P.b);
+  const band=(W-P.l-P.r)/agg.length;
+  const bw=Math.min(34,band/3.4);
+
+  let g="";
+  for(let v=0;v<=top;v+=3000){
+    g+=`<line class="gridline" x1="${P.l}" y1="${Y(v)}" x2="${W-P.r}" y2="${Y(v)}"/>`;
+    g+=`<text class="axis" x="${P.l-8}" y="${Y(v)+4}" text-anchor="end">${bahtK(v)}</text>`;
+  }
+  const zero=Y(0);
+  g+=`<line x1="${P.l}" y1="${zero}" x2="${W-P.r}" y2="${zero}" stroke="var(--ink-2)" stroke-width="1.2"/>`;
+
+  let bars="",netPts=[];
+  agg.forEach((a,k)=>{
+    const cx=P.l+band*k+band/2;
+    const bar=(v,off,col)=>{
+      if(v<=0) return "";
+      const h=Math.abs(zero-Y(v));
+      return `<rect x="${cx+off-bw/2}" y="${Y(v)}" width="${bw}" height="${h}" fill="${col}" rx="2"><title>${a.m} ${baht(v)}</title></rect>`;
+    };
+    bars+=bar(a.i,-bw/2-3,"var(--in)")+bar(a.e,bw/2+3,"var(--out)");
+    bars+=`<text class="axis-t" x="${cx}" y="${H-P.b+19}" text-anchor="middle">${MSHORT[a.m]}</text>`;
+    netPts.push([cx,Y(a.n),a]);
+  });
+
+  const nl=netPts.map((p,i)=>`${i?"L":"M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const nd=netPts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#fff" stroke="var(--ink)" stroke-width="2"><title>สุทธิ ${baht(p[2].n)}</title></circle>
+    <text class="axis" x="${p[0]}" y="${p[1]-11}" text-anchor="middle" font-weight="600" fill="var(--ink)">${p[2].n>=0?"+":"−"}${bahtK(Math.abs(p[2].n)).slice(1)}</text>`).join("");
+
+  document.getElementById("monthChart").innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="รายรับและรายจ่ายรายเดือน">
+    ${g}${bars}
+    <path d="${nl}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    ${nd}
+  </svg>`;
+}
+
+/* ── top expenses ── */
+function topChart(){
+  const rs=[...RAW.filter(r=>r.e>0)].sort((a,b)=>b.e-a.e).slice(0,8);
+  const W=400,H=280,P={t:8,r:64,b:8,l:0};
+  const max=rs[0].e;
+  const rowH=(H-P.t-P.b)/rs.length;
+  let out="";
+  rs.forEach((r,k)=>{
+    const y=P.t+rowH*k, bh=Math.min(17,rowH*.44);
+    const w=(r.e/max)*(W-P.r-P.l);
+    const label=(r.it||"(ไม่ระบุ)");
+    out+=`<text class="axis-t" x="0" y="${y+11}" fill="var(--ink)">${esc(label.length>26?label.slice(0,25)+"…":label)}</text>`;
+    out+=`<rect x="0" y="${y+16}" width="${w.toFixed(1)}" height="${bh}" fill="var(--out)" opacity="${.35+.65*(r.e/max)}" rx="2"><title>${esc(label)} ${baht(r.e)}</title></rect>`;
+    out+=`<text class="axis" x="${W-P.r+8}" y="${y+16+bh-4}" fill="var(--out)" font-weight="600">${bahtK(r.e)}</text>`;
+    out+=`<text class="axis" x="${W-P.r+8}" y="${y+11}" fill="var(--muted)">${r.d.slice(0,5)}</text>`;
+  });
+  document.getElementById("topChart").innerHTML=
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="รายจ่ายสูงสุด 8 อันดับ">${out}</svg>`;
+}
+
+/* ── table ── */
+function table(){
+  const rs=[...rows()].reverse();
+  document.getElementById("rowCount").textContent = `${rs.length} รายการ · เรียงจากใหม่ไปเก่า`;
+  document.getElementById("tbody").innerHTML = rs.map(r=>`
+    <tr>
+      <td class="mono">${r.d}</td>
+      <td>${r.it? esc(r.it) : '<span class="dim">ไม่ระบุรายการ</span>'}</td>
+      <td>${r.i>0?'<span class="tag in">รายรับ</span>':'<span class="tag out">รายจ่าย</span>'}</td>
+      <td class="num mono">${r.i>0?baht(r.i):'<span style="color:var(--rule)">—</span>'}</td>
+      <td class="num mono">${r.e>0?baht(r.e):'<span style="color:var(--rule)">—</span>'}</td>
+      <td class="num mono" style="color:var(--ink-2)">${r.b!==null?baht(r.b):'<span class="dim">ไม่มีข้อมูล</span>'}</td>
+    </tr>`).join("");
+}
+
+function render(){
+  document.querySelectorAll(".chip").forEach(b=>
+    b.setAttribute("aria-pressed", state[b.dataset.k]===b.dataset.v));
+  scores(); balChart(); monthChart(); topChart(); table();
+}
+
+document.getElementById("stamp").textContent =
+  new Date().toLocaleString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+buildChips(); render();
+</script>
+</body>
+</html>
